@@ -1,0 +1,78 @@
+name: STUB desktop builds
+
+on:
+  push:
+    branches: [mac]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --experimental-vm-modules scripts/updates-smoke.mjs
+      - run: npm run dist
+      - name: Test installed-format app
+        shell: pwsh
+        run: |
+          $env:STUB_TEST_BINARY = (Resolve-Path 'dist/win-unpacked/STUB.exe').Path
+          node scripts/chat-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: STUB-Windows
+          path: |
+            dist/STUB-Setup-*.exe
+            dist/*.exe.blockmap
+            dist/latest.yml
+          if-no-files-found: error
+          retention-days: 14
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # npm drops the execute bit on this prebuilt helper, and without it no terminal can start.
+      - run: chmod +x node_modules/node-pty/prebuilds/darwin-*/spawn-helper
+      - run: npm run typecheck
+      - name: Icon
+        run: sips -z 1024 1024 resources/icon.png --out resources/icon-mac.png
+      - run: npx electron-vite build
+      - name: Package
+        run: npx electron-builder --mac dmg --${{ matrix.arch }} --publish never
+      - name: Start it for real
+        run: node scripts/ci-smoke.mjs ${{ matrix.arch }}
+      - name: Test packaged conversations
+        run: |
+          export STUB_TEST_BINARY="$(find "$PWD/dist" -path '*/STUB.app/Contents/MacOS/STUB' -print -quit)"
+          test -x "$STUB_TEST_BINARY"
+          node scripts/chat-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: STUB-mac-${{ matrix.arch }}
+          path: dist/*.dmg
+          if-no-files-found: error
+          retention-days: 14
