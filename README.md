@@ -37,16 +37,16 @@
 
 ## Запуск из исходников
 
-Для воспроизводимой сборки 0.1.17 используйте ревизию, из которой собраны опубликованные установщики. В CI используется Node.js 24.
+Для воспроизводимой сборки 0.1.18 используйте ревизию, из которой собраны опубликованные установщики. В CI используется Node.js 24.
 
 ```bash
 git clone https://github.com/qpsychocode/stub.git
 cd stub
-git checkout 9d7da87820755a653b558bdc3799870775d6dbfb
+git checkout fa3122d9093e2d7e324f429b486e2f241c21ce7e
 npm ci
 npm run dev
 ```
 
 Команда `npm run typecheck` проверяет типы. Для проверки чатов в отдельном профиле Electron выполните `npm run build`, затем `node scripts/chat-smoke.mjs`.
 
-[Исходники 0.1.17](https://github.com/qpsychocode/stub/tree/9d7da87820755a653b558bdc3799870775d6dbfb) · [Как оформляются выпуски](docs/RELEASING.md) · [Лицензия MIT](LICENSE)
+[Исходники 0.1.18](https://github.com/qpsychocode/stub/tree/fa3122d9093e2d7e324f429b486e2f241c21ce7e) · [Как оформляются выпуски](docs/RELEASING.md) · [Лицензия MIT](LICENSE)

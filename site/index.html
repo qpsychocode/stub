@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#121211">
 <title>STUB — доска задач и чат с ИИ-агентами</title>
 <meta name="description" content="Работай с Claude, Codex и Antigravity в одном чате. Подключай агентов на компьютере и по SSH, передавай им тикеты и открывай результаты прямо в STUB. Для Windows и macOS.">
+<link rel="stylesheet" href="image-viewer.css">
+<script defer src="image-viewer.js"></script>
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +56,7 @@
   details.fine summary { width: fit-content; cursor: pointer; text-decoration: underline; }
   details.fine p { margin: 6px 0 0; }
 
-  .demo { margin-block: 26px 0; }
+  .demo { min-width: 0; margin: 0; }
   .frame { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
   video { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1206; user-select: none; }
   figcaption { margin-top: 12px; font: 400 12px/1.6 var(--mono); color: var(--muted); }
@@ -76,6 +78,13 @@
   .feature h3 { margin: 0 0 3px; font: 600 16px/1.3 var(--ui); }
   .feature p { margin: 0; font-size: 15px; color: var(--muted); }
 
+  .release-list { list-style: none; padding: 0; margin: 0; }
+  .release-list li { border-top: 1px solid var(--line); }
+  .release-list a { display: grid; grid-template-columns: 6rem 1fr auto; gap: 16px; align-items: baseline; padding: 16px 2px; color: var(--ink); text-decoration: none; }
+  .release-list a:hover strong, .release-list a:focus-visible strong { text-decoration: underline; }
+  .release-list a::after { content: '↗'; color: var(--muted); }
+  .release-list strong { font: 600 16px/1.4 var(--mono); color: var(--accent); }
+  @media (max-width: 560px) { .release-list a { grid-template-columns: auto 1fr; gap: 10px; } .release-list a::after { display: none; } }
   .get { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; margin-top: 72px; padding: 30px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); }
   .get-btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .get h2 { margin: 0 0 6px; color: inherit; }
@@ -88,7 +97,7 @@
   .hero h1 { font-size: clamp(32px, 4.3vw, 54px); }
   .hero .btn { min-height: 44px; padding-inline: 14px; font-size: 15px; }
   .hero .cta { gap: 8px; }
-  .chat-preview { margin: 0; }
+  .chat-preview { margin: 0 0 24px; }
   .chat-preview .frame, .chat-preview img { display: block; width: 100%; height: auto; }
   .chat-preview a { cursor: zoom-in; }
   .step h3 { margin-top: 0; }
@@ -142,11 +151,13 @@
     </div>
     <p class="fine"><a href="https://github.com/qpsychocode/stub-releases/releases/latest"><span lang="ru">Что нового в последней версии</span><span lang="en">Latest release notes</span></a> · MIT</p>
     </div>
-    <figure class="chat-preview">
-      <a class="frame" href="chat.webp"><img src="chat.webp" width="1360" height="860" alt="STUB · проект «Атлас» / Atlas project"></a>
-      <figcaption lang="ru">Codex приложил карту маршрута. Тикеты проекта и история чатов — слева.</figcaption>
-      <figcaption lang="en">Codex attached a route map. Project tickets and chat history are on the left.</figcaption>
-    </figure>
+  <figure class="demo" id="demo">
+    <div class="frame">
+      <video src="demo.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="Пример работы STUB / STUB in use"></video>
+    </div>
+    <figcaption lang="ru">Работа в терминале. Голосовой тикет отправляется в Claude Code.</figcaption>
+    <figcaption lang="en">Terminal workflow. A dictated ticket is sent to Claude Code.</figcaption>
+  </figure>
   </section>
 
   <h2 lang="ru">От тикета до ответа</h2><h2 lang="en">From ticket to reply</h2>
@@ -156,32 +167,40 @@
     <li class="step"><h3 lang="ru">Открой результат</h3><h3 lang="en">Open the result</h3><p lang="ru">Посмотри фото, включи видео или аудио прямо в ответе. Ссылка откроется во встроенном браузере STUB.</p><p lang="en">View images or play video and audio in the reply. Follow links in the built-in browser.</p></li>
   </ol>
   <h2 lang="ru">Работа внутри чата</h2><h2 lang="en">Inside a conversation</h2>
+    <figure class="chat-preview">
+      <a class="frame" data-preview href="chat.webp"><img loading="lazy" src="chat.webp" width="1360" height="860" alt="STUB · проект «Атлас» / Atlas project"></a>
+      <figcaption lang="ru">Codex приложил карту маршрута. Тикеты проекта и история чатов — слева.</figcaption>
+      <figcaption lang="en">Codex attached a route map. Project tickets and chat history are on the left.</figcaption>
+    </figure>
   <div class="features">
     <div class="feature"><h3 lang="ru">Контекст между моделями</h3><h3 lang="en">Context across models</h3><p lang="ru">В истории остаётся полный разговор. Когда переписка вырастает, STUB сжимает её раннюю часть для агента. Порог можно изменить.</p><p lang="en">The full conversation stays in history. As it grows, STUB compacts earlier messages for the agent. You can adjust the threshold.</p></div>
     <div class="feature"><h3 lang="ru">Фоновые подсессии</h3><h3 lang="en">Background sessions</h3><p lang="ru">Поручи часть работы дочерней сессии и продолжай разговор. Когда результат готов, основной агент сам вернётся к задаче.</p><p lang="en">Delegate part of the task to a child session and keep chatting. The parent agent resumes when the result arrives.</p></div>
     <div class="feature"><h3 lang="ru">Несколько аккаунтов</h3><h3 lang="en">Multiple accounts</h3><p lang="ru">Подключи рабочий и личный профили одного CLI. STUB ищет установленные CLI и их профили на компьютере и по SSH.</p><p lang="en">Connect work and personal profiles for the same CLI. STUB discovers installed tools and profiles locally and over SSH.</p></div>
     <div class="feature"><h3 lang="ru">Диктовка в черновик</h3><h3 lang="en">Dictation into the draft</h3><p lang="ru">Выбери источник у микрофона. Локальная модель распознаёт речь на компьютере. Для диктовки через агента выбери поддерживаемый профиль.</p><p lang="en">Choose a source beside the microphone. Local recognition runs on your computer. For agent dictation, choose a supported profile.</p></div>
   </div>
-  <h2 lang="ru">Тикет в терминале</h2><h2 lang="en">A ticket in the terminal</h2>
-  <figure class="demo" id="demo">
-    <div class="frame">
-      <video src="demo.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="Пример работы STUB / STUB in use"></video>
-    </div>
-    <figcaption lang="ru">Работа в терминале. Голосовой тикет отправляется в Claude Code.</figcaption>
-    <figcaption lang="en">Terminal workflow. A dictated ticket is sent to Claude Code.</figcaption>
-  </figure>
+
 
   <p class="fine"><a href="guide.html"><span lang="ru">Как всем этим пользоваться — в подробной инструкции</span><span lang="en">How to use all of it: the full guide</span></a></p>
 
+  <section id="updates">
+    <h2 lang="ru">Последние обновления</h2><h2 lang="en">Latest updates</h2>
+    <ul class="release-list">
+      <li><a href="https://github.com/qpsychocode/stub-releases/releases/tag/v0.1.18"><strong>0.1.18</strong><span lang="ru">У моделей появились свои логотипы. Уровни рассуждения идут от меньшего к большему.</span><span lang="en">Models have their own icons, and reasoning levels run from lowest to highest.</span></a></li>
+      <li><a href="https://github.com/qpsychocode/stub-releases/releases/tag/v0.1.17"><strong>0.1.17</strong><span lang="ru">Фото, видео и аудио открываются в чате. Для ссылок появился встроенный браузер.</span><span lang="en">View images and play video or audio in chat. Links open in the built-in browser.</span></a></li>
+      <li><a href="https://github.com/qpsychocode/stub-releases/releases/tag/v0.1.16"><strong>0.1.16</strong><span lang="ru">При смене модели сохраняется контекст беседы. Диктовка появляется прямо в черновике.</span><span lang="en">Keep the conversation context when switching models. Dictation appears in the draft as you speak.</span></a></li>
+    </ul>
+    <p class="fine"><a href="https://github.com/qpsychocode/stub-releases/releases"><span lang="ru">Все выпуски на GitHub</span><span lang="en">All releases on GitHub</span></a></p>
+  </section>
   <section class="get">
     <div>
-      <h2 lang="ru">Попробуй</h2><h2 lang="en">Try it</h2>
+      <h2 lang="ru">Скачать STUB</h2><h2 lang="en">Download STUB</h2>
       <p lang="ru">Нужна Windows или macOS. STUB сообщает о новых версиях в верхней панели. Модель распознавания можно скачать в настройках при первом запуске.</p>
       <p lang="en">Requires Windows or macOS. STUB announces new versions in the title bar. Download a speech model in Settings on first launch.</p>
     </div>
     <div class="get-btns">
-      <a class="btn primary" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-Setup.exe"><span lang="ru">Скачать для Windows</span><span lang="en">Download for Windows</span></a>
-      <a class="btn primary" data-mac href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-arm64.dmg"><span lang="ru">Скачать для macOS</span><span lang="en">Download for macOS</span></a>
+      <a class="btn primary" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.469L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span lang="ru">Скачать для Windows</span><span lang="en">Download for Windows</span></a>
+      <a class="btn primary" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span lang="ru">Скачать для macOS · Apple Silicon</span><span lang="en">Download for macOS · Apple Silicon</span></a>
+      <a class="btn ghost" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-x64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS · Intel</a>
     </div>
   </section>
 
@@ -203,20 +222,6 @@
       apply(next);
       try { localStorage.setItem('stub-lang', next); } catch (e) {}
     });
-    // The macOS buttons lead to the Apple silicon build; an Intel Mac gets its own.
-    function useIntel() {
-      document.querySelectorAll('[data-mac]').forEach(function (a) { a.href = a.href.replace('-arm64.dmg', '-x64.dmg'); });
-    }
-    if (/Mac/.test(navigator.platform || '')) {
-      try {
-        var gl = document.createElement('canvas').getContext('webgl');
-        var info = gl && gl.getExtension('WEBGL_debug_renderer_info');
-        if (info && /Intel|AMD|Radeon/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))) useIntel();
-      } catch (e) {}
-      if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-        navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) { if (v.architecture === 'x86') useIntel(); }).catch(function () {});
-      }
-    }
   })();
 </script>
 </body>
