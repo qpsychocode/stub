@@ -250,8 +250,8 @@
     <ol class="proc">
       <li><strong>Установка.</strong>
         <ul>
-          <li><strong>Windows:</strong> скачай STUB-Setup.exe с сайта. Установщик без цифровой подписи: если Windows предупредит, нажми «Подробнее» → «Выполнить в любом случае». Когда выйдет новая версия, STUB предложит её скачать.</li>
-          <li><strong>macOS:</strong> скачай .dmg (Apple silicon или Intel). Первый запуск: «Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть». Если пишет, что приложение повреждено: <code>xattr -cr /Applications/STUB.app</code></li>
+          <li><strong>Windows</strong> — скачай STUB-Setup.exe из официального релиза. Если появится предупреждение, проверь источник и контрольную сумму файла.</li>
+          <li><strong>macOS 13+</strong> — выбери DMG для своего Mac и перенеси STUB в «Программы». <a href="#mac">Подробнее о первом запуске</a>.</li>
         </ul></li>
       <li><strong>Модель распознавания речи.</strong> При первом запуске её нет (в заголовке окна горит <span class="chip mono">НЕТ МОДЕЛИ</span>). Открой ⚙ Настройки → вкладка «Голос» → «Модель распознавания» → «Скачать» у модели с бейджем «Рекомендуем». После скачивания модель включается сама. Подробно: раздел <a href="#models">«Модели»</a>.</li>
       <li><strong>Первый тикет.</strong> Нажми <kbd>Ctrl</kbd>+<kbd>N</kbd> (или кнопку микрофона внизу), скажи задачу, нажми <kbd>Enter</kbd>, проверь текст, <kbd>Enter</kbd> ещё раз. Тикет появится в колонке «Не начато».</li>
@@ -263,8 +263,8 @@
     <ol class="proc">
       <li><strong>Install.</strong>
         <ul>
-          <li><strong>Windows:</strong> download STUB-Setup.exe from the website. The installer is not code-signed: if Windows warns you, choose “More info” → “Run anyway”. STUB will offer to download new versions as they become available.</li>
-          <li><strong>macOS:</strong> download the .dmg (Apple silicon or Intel). First launch: System Settings → Privacy &amp; Security → “Open Anyway”. If it says the app is damaged: <code>xattr -cr /Applications/STUB.app</code></li>
+          <li><strong>Windows</strong> — download STUB-Setup.exe from the official release. If Windows shows a warning, verify the download source and file checksum.</li>
+          <li><strong>macOS 13+</strong> — choose the DMG for your Mac and drag STUB to Applications. <a href="#mac">First launch instructions</a>.</li>
         </ul></li>
       <li><strong>Speech model.</strong> There is none on first launch (the window title shows <span class="chip mono">NO MODEL</span>). Open ⚙ Settings → the “Voice” tab → “Speech model” → “Download” on the model with the “Recommended” badge. Once downloaded, the model switches on by itself. Details: section <a href="#models">“Speech models”</a>.</li>
       <li><strong>First ticket.</strong> Press <kbd>Ctrl</kbd>+<kbd>N</kbd> (or the microphone button at the bottom), say the task, press <kbd>Enter</kbd>, check the text, press <kbd>Enter</kbd> again. The ticket lands in the “To do” column.</li>
@@ -1050,13 +1050,13 @@
   <div lang="ru">
     <ul>
       <li><strong>Windows:</strong> STUB проверяет обновления при запуске и каждые 15 минут. Для ручной проверки открой Настройки → «Общие» → «Проверить». Когда появится новая версия, нажми «Скачать» в верхней панели. После загрузки нажми «Установить», когда будешь готов перезапустить STUB.</li>
-      <li><strong>macOS:</strong> Проверка идёт по тому же расписанию. Кнопка «Скачать» в верхней панели открывает в браузере DMG для твоего Mac. Открой скачанный файл для установки.</li>
+      <li><strong>macOS:</strong> При переходе с 0.1.20 один раз установи выпуск со встроенным обновлением из DMG. Затем нажми «Скачать» в STUB, дождись проверки и выбери «Установить и перезапустить». Для обновления нужен доступ на запись в папку приложения.</li>
     </ul>
   </div>
   <div lang="en">
     <ul>
       <li><strong>Windows:</strong> STUB checks at launch and every 15 minutes. To check manually, open Settings → “General” → “Check”. When a new version appears in the title bar, choose “Download”. After the download, choose “Install” when you are ready to restart STUB.</li>
-      <li><strong>macOS:</strong> STUB checks on the same schedule. Choose “Download” in the title bar to open the DMG for your Mac in your browser. Open the downloaded file to install it.</li>
+      <li><strong>macOS:</strong> When upgrading from 0.1.20, install the first release with in-app updates from the DMG once. For later versions, choose “Download” in STUB, wait for verification, then choose “Install and restart”. Your account needs write access to the installation folder.</li>
     </ul>
   </div>
 </section>
@@ -1065,6 +1065,12 @@
 <section class="s" id="mac">
   <h2><b class="num">15</b><span lang="ru">macOS: отличия</span><span lang="en">macOS differences</span><a class="anchor" href="#mac" aria-label="Ссылка на раздел / Link to section">#</a></h2>
   <div lang="ru">
+    <ol class="proc">
+      <li>Открой  → «Об этом Mac». Для чипа Apple M выбирай Apple Silicon, для процессора Intel — Intel. Нужна macOS 13 или новее.</li>
+      <li>Скачай DMG из <a href="https://github.com/qpsychocode/stub-releases/releases/latest">официального релиза</a>. Перенеси STUB в «Программы», извлеки образ и открой STUB из «Программ».</li>
+      <li>У версии 0.1.21 нет подписи Developer ID. Если Apple не может проверить разработчика, сначала сверь SHA-256 файла с релизом. Только если доверяешь этой копии, открой «Системные настройки» → «Конфиденциальность и безопасность» и подтверди запуск STUB. <a href="https://support.apple.com/ru-ru/102445">Инструкция Apple</a>.</li>
+      <li>При сообщении о повреждении или вредоносном ПО остановись. Не отключай защиту. Проверь версию, источник загрузки и точный текст предупреждения.</li>
+    </ol>
     <ul>
       <li>Для вставки нужно разрешение: Системные настройки → Конфиденциальность и безопасность → Универсальный доступ → STUB.</li>
       <li>Выбор чата для проекта пока недоступен.</li>
@@ -1073,6 +1079,12 @@
     </ul>
   </div>
   <div lang="en">
+    <ol class="proc">
+      <li>Open  → About This Mac. Choose Apple Silicon for an Apple M chip or Intel for an Intel processor. STUB requires macOS 13 or later.</li>
+      <li>Download the DMG from the <a href="https://github.com/qpsychocode/stub-releases/releases/latest">official release</a>. Drag STUB to Applications, eject the disk image and launch STUB from Applications.</li>
+      <li>Version 0.1.21 has no Developer ID signature. If Apple cannot verify the developer, first check the file’s SHA-256 against the release. Only if you trust this copy, open System Settings → Privacy &amp; Security and approve STUB. <a href="https://support.apple.com/en-us/102445">Apple’s guide</a>.</li>
+      <li>If macOS reports damage or malware, stop. Keep security protections enabled and check the version, download source and exact alert.</li>
+    </ol>
     <ul>
       <li>Pasting needs a permission: System Settings → Privacy &amp; Security → Accessibility → STUB.</li>
       <li>Choosing a chat for a project is not available yet.</li>
@@ -1096,7 +1108,7 @@
     <details><summary>Тикет не уходит в «Готово» сам</summary><div><p>Сам переходит только тикет, отправленный в терминал STUB (с 0.1.7), и только пока он стоит в «В процессе». Тикеты, отправленные в окно приложения, закрывай галочкой ✓. Если ты двигал тикет руками, отправь его снова или поставь ✓.</p></div></details>
     <details><summary>Горячая клавиша не работает</summary><div><p>Её заняла другая программа. Задай другую во вкладке «Клавиши».</p></div></details>
     <details><summary>Не клонируется репозиторий</summary><div><p>Нужен git. Если репозиторий приватный, клонируй сам и выбери папку.</p></div></details>
-    <details><summary>Windows ругается на установщик / Mac пишет «повреждено»</summary><div><p>Windows: «Подробнее» → «Выполнить в любом случае». Mac: <code>xattr -cr /Applications/STUB.app</code></p></div></details>
+    <details><summary>Система блокирует запуск STUB</summary><div><p>Сверь SHA-256 файла с официальным релизом. При сообщении о повреждении или вредоносном ПО не запускай файл. <a href="#mac">Первый запуск на Mac</a>.</p></div></details>
     <details><summary>Лимиты показывают «нет данных»</summary><div><p>Для Claude нажми «войти». Для Codex проверь, что <code>codex</code> установлен и в нём выполнен вход.</p></div></details>
   </div>
   <div class="faq" lang="en">
@@ -1110,7 +1122,7 @@
     <details><summary>A ticket does not move to “Done” by itself</summary><div><p>Only a ticket sent into a STUB terminal moves by itself (since 0.1.7), and only while it is in “In progress”. Close tickets sent into an app's window with the ✓. If you moved a ticket by hand, send it again or tick ✓.</p></div></details>
     <details><summary>A hotkey does not work</summary><div><p>Another program has taken it. Set a different one in the “Keys” tab.</p></div></details>
     <details><summary>The repository does not clone</summary><div><p>Git is required. If the repository is private, clone it yourself and choose the folder.</p></div></details>
-    <details><summary>Windows complains about the installer / Mac says “damaged”</summary><div><p>Windows: “More info” → “Run anyway”. Mac: <code>xattr -cr /Applications/STUB.app</code></p></div></details>
+    <details><summary>The system blocks STUB</summary><div><p>Check the SHA-256 digest against the official release. Stop if the system reports damage or malware. <a href="#mac">First launch on Mac</a>.</p></div></details>
     <details><summary>The limits show “no data”</summary><div><p>For Claude, press “sign in”. For Codex, check that <code>codex</code> is installed and signed in.</p></div></details>
   </div>
 </section>
