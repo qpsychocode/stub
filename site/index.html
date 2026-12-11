@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121211">
-<title>STUB: личный тикет-борд, где ни один тикет не потеряется</title>
-<meta name="description" content="Твой личный тикет-борд. Надиктуй задачу голосом и отправь её в Claude, Codex или OpenCode. Открытое приложение для Windows и macOS, распознавание работает на компьютере.">
+<title>STUB — доска задач и чат с ИИ-агентами</title>
+<meta name="description" content="Работай с Claude, Codex и Antigravity в одном чате. Подключай агентов на компьютере и по SSH, передавай им тикеты и открывай результаты прямо в STUB. Для Windows и macOS.">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,7 @@
 
   .demo { margin-block: 26px 0; }
   .frame { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
-  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1206; user-select: none; }
   figcaption { margin-top: 12px; font: 400 12px/1.6 var(--mono); color: var(--muted); }
 
   h2 { margin: 72px 0 22px; font: 800 clamp(23px, 3.2vw, 34px)/1.15 var(--display); letter-spacing: -.01em; }
@@ -84,6 +84,15 @@
 
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 34px; font: 400 12px/1.6 var(--mono); color: var(--muted); }
 
+  .hero { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); align-items: center; gap: clamp(24px, 3vw, 48px); }
+  .hero h1 { font-size: clamp(32px, 4.3vw, 54px); }
+  .hero .btn { min-height: 44px; padding-inline: 14px; font-size: 15px; }
+  .hero .cta { gap: 8px; }
+  .chat-preview { margin: 0; }
+  .chat-preview .frame, .chat-preview img { display: block; width: 100%; height: auto; }
+  .chat-preview a { cursor: zoom-in; }
+  .step h3 { margin-top: 0; }
+  @media (max-width: 840px) { .hero { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     .steps, .features { grid-template-columns: minmax(0, 1fr); }
     .hero { padding-block: 22px 16px; }
@@ -91,6 +100,13 @@
     .get { padding: 24px 20px; }
     h2 { margin-top: 52px; }
     nav a.hide-sm { display: none; }
+  }
+  @media (max-width: 420px) {
+    header { gap: 4px; }
+    nav { gap: 0; }
+    nav a, nav button { padding: 9px 6px; }
+    .brand { font-size: 30px; gap: 10px; }
+    .brand img { width: 36px; height: 36px; }
   }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 </style>
@@ -101,90 +117,71 @@
     <a class="brand" href="#"><img src="icon.png" alt=""> STUB</a>
     <nav>
       <a class="hide-sm" href="#demo"><span lang="ru">Видео</span><span lang="en">Video</span></a>
+      <a href="guide.html"><span lang="ru">Инструкция</span><span lang="en">Guide</span></a>
       <a href="https://github.com/qpsychocode/stub">GitHub</a>
       <button type="button" id="lang" aria-label="Сменить язык / Switch language"><span lang="ru">EN</span><span lang="en">RU</span></button>
     </nav>
   </header>
 
   <section class="hero">
-    <h1 lang="ru">Ни один тикет <em>не&nbsp;потеряется.</em></h1>
-    <h1 lang="en"><em>Not one ticket</em> gets lost.</h1>
-    <p class="lead" lang="ru">Твой личный тикет-борд для работы с нейронками. Надиктуй задачу, и она уже на доске. Перетащи её в Claude, Codex или OpenCode, а STUB запомнит, кто её взял. Распознавание работает на твоём компьютере.</p>
-    <p class="lead" lang="en">Your personal ticket board for working with AI. Dictate a task and it is on the board. Drag it into Claude, Codex or OpenCode, and STUB remembers who took it. Speech recognition runs on your own computer.</p>
+    <div class="hero-copy">
+      <h1 lang="ru">Доска задач и <em>чат с агентами</em></h1>
+      <h1 lang="en">A task board with <em>agent chat</em></h1>
+      <p class="lead" lang="ru">Перетащи тикет в чат STUB. Начни работу с Claude, продолжи с Codex или Antigravity. Следующий агент увидит переписку и сможет подхватить задачу.</p>
+      <p class="lead" lang="en">Drag a ticket into a STUB chat. Start with Claude, then switch to Codex or Antigravity. The next agent gets the conversation and can pick up where you left off.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-Setup.exe">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.469L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
         <span lang="ru">Скачать для Windows</span><span lang="en">Download for Windows</span>
       </a>
-      <a class="btn primary" data-mac href="https://github.com/qpsychocode/stub-releases/releases/download/v0.1.6/STUB-0.1.6-arm64.dmg">
+      <a class="btn primary" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-arm64.dmg">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-        <span lang="ru">Скачать для macOS</span><span lang="en">Download for macOS</span>
+        macOS · Apple Silicon
       </a>
-      <a class="btn ghost" href="https://github.com/qpsychocode/stub">
-        <span lang="ru">Открытый код на GitHub</span><span lang="en">Open source on GitHub</span>
-      </a>
+      <a class="btn ghost" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-x64.dmg">macOS · Intel</a>
     </div>
-    <p class="fine" lang="ru">STUB-Setup.exe · примерно 125 МБ · бесплатно, лицензия MIT<br>Установщик без цифровой подписи: Windows может предупредить. Тогда «Подробнее» → «Выполнить в любом случае».</p>
-    <p class="fine" lang="en">STUB-Setup.exe · about 125 MB · free, MIT license<br>The installer is not code-signed, so Windows may warn you. Choose “More info” → “Run anyway”.</p>
-    <details class="fine" lang="ru"><summary>Не открывается на Mac?</summary><p>«Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть». Если пишет, что приложение повреждено: <code>xattr -cr /Applications/STUB.app</code><br>Сборка для Mac на Intel: <a href="https://github.com/qpsychocode/stub-releases/releases/download/v0.1.6/STUB-0.1.6-x64.dmg">скачать</a>.</p></details>
-    <details class="fine" lang="en"><summary>Won't open on a Mac?</summary><p>System Settings → Privacy &amp; Security → “Open Anyway”. If it says the app is damaged: <code>xattr -cr /Applications/STUB.app</code><br>Build for Intel Macs: <a href="https://github.com/qpsychocode/stub-releases/releases/download/v0.1.6/STUB-0.1.6-x64.dmg">download</a>.</p></details>
+    <p class="fine"><a href="https://github.com/qpsychocode/stub-releases/releases/latest"><span lang="ru">Что нового в последней версии</span><span lang="en">Latest release notes</span></a> · MIT</p>
+    </div>
+    <figure class="chat-preview">
+      <a class="frame" href="chat.webp"><img src="chat.webp" width="1360" height="860" alt="STUB · проект «Атлас» / Atlas project"></a>
+      <figcaption lang="ru">Codex приложил карту маршрута. Тикеты проекта и история чатов — слева.</figcaption>
+      <figcaption lang="en">Codex attached a route map. Project tickets and chat history are on the left.</figcaption>
+    </figure>
   </section>
 
+  <h2 lang="ru">От тикета до ответа</h2><h2 lang="en">From ticket to reply</h2>
+  <ol class="steps">
+    <li class="step"><h3 lang="ru">Запиши задачу</h3><h3 lang="en">Capture a task</h3><p lang="ru">Надиктуй тикет или набери текст. Открой карточку, чтобы прочитать её, и перетащи в черновик чата.</p><p lang="en">Dictate a ticket or type it. Open the card to read it, then drag it into a chat draft.</p></li>
+    <li class="step"><h3 lang="ru">Выбери агента</h3><h3 lang="en">Choose an agent</h3><p lang="ru">Под полем сообщения выбери профиль, модель и доступный уровень рассуждения. Можно подключить свой CLI или агента на сервере по SSH.</p><p lang="en">Use the menu below the draft to choose a profile, model and supported reasoning level. Connect a local CLI or an agent on an SSH host.</p></li>
+    <li class="step"><h3 lang="ru">Открой результат</h3><h3 lang="en">Open the result</h3><p lang="ru">Посмотри фото, включи видео или аудио прямо в ответе. Ссылка откроется во встроенном браузере STUB.</p><p lang="en">View images or play video and audio in the reply. Follow links in the built-in browser.</p></li>
+  </ol>
+  <h2 lang="ru">Работа внутри чата</h2><h2 lang="en">Inside a conversation</h2>
+  <div class="features">
+    <div class="feature"><h3 lang="ru">Контекст между моделями</h3><h3 lang="en">Context across models</h3><p lang="ru">В истории остаётся полный разговор. Когда переписка вырастает, STUB сжимает её раннюю часть для агента. Порог можно изменить.</p><p lang="en">The full conversation stays in history. As it grows, STUB compacts earlier messages for the agent. You can adjust the threshold.</p></div>
+    <div class="feature"><h3 lang="ru">Фоновые подсессии</h3><h3 lang="en">Background sessions</h3><p lang="ru">Поручи часть работы дочерней сессии и продолжай разговор. Когда результат готов, основной агент сам вернётся к задаче.</p><p lang="en">Delegate part of the task to a child session and keep chatting. The parent agent resumes when the result arrives.</p></div>
+    <div class="feature"><h3 lang="ru">Несколько аккаунтов</h3><h3 lang="en">Multiple accounts</h3><p lang="ru">Подключи рабочий и личный профили одного CLI. STUB ищет установленные CLI и их профили на компьютере и по SSH.</p><p lang="en">Connect work and personal profiles for the same CLI. STUB discovers installed tools and profiles locally and over SSH.</p></div>
+    <div class="feature"><h3 lang="ru">Диктовка в черновик</h3><h3 lang="en">Dictation into the draft</h3><p lang="ru">Выбери источник у микрофона. Локальная модель распознаёт речь на компьютере. Для диктовки через агента выбери поддерживаемый профиль.</p><p lang="en">Choose a source beside the microphone. Local recognition runs on your computer. For agent dictation, choose a supported profile.</p></div>
+  </div>
+  <h2 lang="ru">Тикет в терминале</h2><h2 lang="en">A ticket in the terminal</h2>
   <figure class="demo" id="demo">
     <div class="frame">
-      <video src="demo.mp4" poster="poster.jpg" controls loop playsinline preload="metadata" aria-label="Пример работы STUB / STUB in use"></video>
+      <video src="demo.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="Пример работы STUB / STUB in use"></video>
     </div>
-    <figcaption lang="ru">Настоящий интерфейс STUB на тестовых данных: текст диктовки здесь подставлен заранее, музыка просто для фона.</figcaption>
-    <figcaption lang="en">The real STUB interface on sample data: the dictated text here is pre-filled, and the music is just background.</figcaption>
+    <figcaption lang="ru">Работа в терминале. Голосовой тикет отправляется в Claude Code.</figcaption>
+    <figcaption lang="en">Terminal workflow. A dictated ticket is sent to Claude Code.</figcaption>
   </figure>
 
-  <h2 lang="ru">Как это работает</h2>
-  <h2 lang="en">How it works</h2>
-  <ol class="steps">
-    <li class="step"><b>01</b>
-      <h3 lang="ru">Надиктуй</h3><h3 lang="en">Dictate</h3>
-      <p lang="ru">Сочетание клавиш работает из любой программы. Текст появляется сразу, его можно править прямо на ходу.</p>
-      <p lang="en">The shortcut works from any app. Text appears right away, and you can edit it as you speak.</p></li>
-    <li class="step"><b>02</b>
-      <h3 lang="ru">Перетащи</h3><h3 lang="en">Drag</h3>
-      <p lang="ru">Брось тикет на гнездо нейронки или утащи за край окна прямо в нужное приложение.</p>
-      <p lang="en">Drop the ticket on an app's socket, or drag it past the window's edge straight into the app.</p></li>
-    <li class="step"><b>03</b>
-      <h3 lang="ru">Следи</h3><h3 lang="en">Track</h3>
-      <p lang="ru">STUB помнит, кто взял тикет, и переводит его в работу. Закончил — одна галочка, и он в «Готово».</p>
-      <p lang="en">STUB remembers who took the ticket and moves it to in progress. Finished? One tick and it is done.</p></li>
-  </ol>
-
-  <h2 lang="ru">Что внутри</h2>
-  <h2 lang="en">What's inside</h2>
-  <div class="features">
-    <div class="feature"><h3 lang="ru">Сам видит, когда готово</h3><h3 lang="en">Knows when it's done</h3>
-      <p lang="ru">Сессия закончила: тикет уходит в «Готово» со звуком. Нейронка ждёт ответа: на тикете красный сигнал.</p><p lang="en">Session finished: the ticket moves to Done with a chime. The AI needs an answer: the ticket shows a red signal.</p></div>
-    <div class="feature"><h3 lang="ru">Терминалы рядом с доской</h3><h3 lang="en">Terminals beside the board</h3>
-      <p lang="ru">Claude, Codex или OpenCode в папке проекта прямо в окне STUB. Тикет перетаскивается в терминал.</p><p lang="en">Claude, Codex or OpenCode in the project's folder, right inside STUB. Drag a ticket into the terminal.</p></div>
-    <div class="feature"><h3 lang="ru">Модели на выбор</h3><h3 lang="en">Choice of models</h3>
-      <p lang="ru">Скачивай и обновляй модели распознавания прямо в приложении: от 23 МБ до 453 МБ.</p><p lang="en">Download and update speech models in the app, from 23 MB to 453 MB.</p></div>
-    <div class="feature"><h3 lang="ru">Голос остаётся у тебя</h3><h3 lang="en">Your voice stays with you</h3>
-      <p lang="ru">Звук обрабатывается локально и никуда не отправляется.</p><p lang="en">Audio is processed locally and is not sent anywhere.</p></div>
-    <div class="feature"><h3 lang="ru">Проекты</h3><h3 lang="en">Projects</h3>
-      <p lang="ru">У каждого проекта своя вкладка и своя доска.</p><p lang="en">Every project gets its own tab and board.</p></div>
-    <div class="feature"><h3 lang="ru">Картинки в тикетах</h3><h3 lang="en">Pictures in tickets</h3>
-      <p lang="ru">Ctrl+V скриншота прямо во время записи, и он уйдёт в нейронку вместе с текстом.</p><p lang="en">Ctrl+V a screenshot while recording, and it goes to the AI along with the text.</p></div>
-    <div class="feature"><h3 lang="ru">Лимиты на виду</h3><h3 lang="en">Limits in sight</h3>
-      <p lang="ru">Остаток на 5 часов и на неделю у Claude и Codex и время до обновления.</p><p lang="en">What's left for 5 hours and the week on Claude and Codex, and time to reset.</p></div>
-    <div class="feature"><h3 lang="ru">Ничего не теряется</h3><h3 lang="en">Nothing gets lost</h3>
-      <p lang="ru">Локальная база, история изменений, корзина и ежедневные копии.</p><p lang="en">A local database, change history, a trash and daily backups.</p></div>
-  </div>
+  <p class="fine"><a href="guide.html"><span lang="ru">Как всем этим пользоваться — в подробной инструкции</span><span lang="en">How to use all of it: the full guide</span></a></p>
 
   <section class="get">
     <div>
       <h2 lang="ru">Попробуй</h2><h2 lang="en">Try it</h2>
-      <p lang="ru">Нужна Windows или macOS. На Windows STUB обновляется сам, а модель распознавания скачивается в настройках при первом запуске.</p>
-      <p lang="en">Requires Windows or macOS. On Windows STUB updates itself, and you download a speech model in Settings on first launch.</p>
+      <p lang="ru">Нужна Windows или macOS. STUB сообщает о новых версиях в верхней панели. Модель распознавания можно скачать в настройках при первом запуске.</p>
+      <p lang="en">Requires Windows or macOS. STUB announces new versions in the title bar. Download a speech model in Settings on first launch.</p>
     </div>
     <div class="get-btns">
       <a class="btn primary" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-Setup.exe"><span lang="ru">Скачать для Windows</span><span lang="en">Download for Windows</span></a>
-      <a class="btn primary" data-mac href="https://github.com/qpsychocode/stub-releases/releases/download/v0.1.6/STUB-0.1.6-arm64.dmg"><span lang="ru">Скачать для macOS</span><span lang="en">Download for macOS</span></a>
+      <a class="btn primary" data-mac href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-arm64.dmg"><span lang="ru">Скачать для macOS</span><span lang="en">Download for macOS</span></a>
     </div>
   </section>
 
