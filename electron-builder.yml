@@ -1,0 +1,49 @@
+appId: com.qpsycho.stub
+productName: STUB
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - out/**/*
+  - package.json
+  - resources/icon.png
+asar: true
+# Native modules ship N-API prebuilds; rebuilding would only demand Visual Studio.
+npmRebuild: false
+asarUnpack:
+  - "**/node_modules/sherpa-onnx-*/**"
+  - "**/node_modules/node-pty/**"
+extraResources:
+  - from: resources/winhelper.ps1
+    to: winhelper.ps1
+  - from: resources/machelper.js
+    to: machelper.js
+mac:
+  icon: resources/icon-mac.png
+  category: public.app-category.productivity
+  # Ad-hoc: required to run at all on Apple Silicon. Not a Developer ID, so macOS warns on first launch.
+  identity: "-"
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  extendInfo:
+    NSMicrophoneUsageDescription: STUB records dictation using the local model or voice provider you choose.
+    NSAppleEventsUsageDescription: STUB pastes tickets into the app you send them to.
+dmg:
+  artifactName: STUB-${version}-${arch}.${ext}
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: dir
+      arch: [x64]
+nsis:
+  artifactName: STUB-Setup-${version}.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+publish:
+  provider: github
+  owner: qpsychocode
+  repo: stub-releases
+  releaseType: release
