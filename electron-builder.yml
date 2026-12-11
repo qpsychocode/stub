@@ -1,0 +1,64 @@
+appId: com.qpsycho.stub
+productName: STUB
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - out/**/*
+  - package.json
+  - resources/icon.png
+  # Ship only the current Node ABI platform, never Bare/mobile or the other CPU.
+  - "!**/node_modules/{node-pty,udx-native,sodium-native}/prebuilds/!(${platform}-${arch}){,/**}"
+  - "!**/node_modules/{udx-native,sodium-native}/prebuilds/**/*.bare"
+  - "!**/node_modules/node-pty/{src,third_party,typings,deps}/**"
+electronLanguages:
+  - en-US
+  - ru
+asar: true
+# Native modules ship N-API prebuilds; rebuilding would only demand Visual Studio.
+npmRebuild: false
+asarUnpack:
+  - "**/node_modules/sherpa-onnx-*/**"
+  - "**/node_modules/node-pty/**"
+  - "**/node_modules/udx-native/prebuilds/**"
+  - "**/node_modules/sodium-native/prebuilds/**"
+extraResources:
+  - from: resources/stub-core.node
+    to: stub-core.node
+  - from: resources/winhelper.ps1
+    to: winhelper.ps1
+  - from: resources/machelper.js
+    to: machelper.js
+mac:
+  extraResources:
+    - from: resources/stub-install
+      to: stub-install
+  icon: resources/icon-mac.png
+  category: public.app-category.productivity
+  # Ad-hoc: required to run at all on Apple Silicon. Not a Developer ID, so macOS warns on first launch.
+  identity: "-"
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  extendInfo:
+    NSLocalNetworkUsageDescription: STUB finds your other devices to sync encrypted projects, tickets and chats directly over the local network.
+    NSMicrophoneUsageDescription: STUB records dictation using the local model or voice provider you choose.
+    NSAppleEventsUsageDescription: STUB pastes tickets into the app you send them to.
+dmg:
+  artifactName: STUB-${version}-${arch}.${ext}
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: dir
+      arch: [x64]
+nsis:
+  artifactName: STUB-Setup-${version}.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+publish:
+  provider: github
+  owner: qpsychocode
+  repo: stub-releases
+  releaseType: release
