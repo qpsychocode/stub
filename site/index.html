@@ -8,6 +8,7 @@
 <meta name="description" content="Работай с Claude, Codex и Antigravity в одном чате. Подключай агентов на компьютере и по SSH, передавай им тикеты и открывай результаты прямо в STUB. Для Windows и macOS.">
 <link rel="stylesheet" href="image-viewer.css">
 <script defer src="image-viewer.js"></script>
+<script defer src="releases.js"></script>
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,12 +80,27 @@
   .feature p { margin: 0; font-size: 15px; color: var(--muted); }
 
   .release-list { list-style: none; padding: 0; margin: 0; }
-  .release-list li { border-top: 1px solid var(--line); }
-  .release-list a { display: grid; grid-template-columns: 6rem 1fr auto; gap: 16px; align-items: baseline; padding: 16px 2px; color: var(--ink); text-decoration: none; }
-  .release-list a:hover strong, .release-list a:focus-visible strong { text-decoration: underline; }
-  .release-list a::after { content: '↗'; color: var(--muted); }
-  .release-list strong { font: 600 16px/1.4 var(--mono); color: var(--accent); }
-  @media (max-width: 560px) { .release-list a { grid-template-columns: auto 1fr; gap: 10px; } .release-list a::after { display: none; } }
+  .release-list > li { border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .release-list summary { display: grid; grid-template-columns: 6rem 1fr auto; gap: 16px; align-items: baseline; padding: 18px 4px; cursor: pointer; list-style: none; }
+  .release-list summary::-webkit-details-marker { display: none; }
+  .release-list summary::after { content: '+'; color: var(--muted); font: 22px/1 var(--mono); }
+  .release-list [open] summary::after { content: '−'; }
+  .release-list summary:hover::after, .release-list [open] summary::after { color: var(--accent); }
+  .release-list summary strong { font: 500 16px/1.4 var(--mono); color: var(--accent); }
+  .release-notes { max-width: 46rem; margin: 0 0 30px calc(6rem + 20px); font-size: 16px; }
+  .release-notes p, .release-notes ul, .release-notes ol { margin: 0 0 14px; }
+  .release-notes h3 { margin: 24px 0 8px; font-size: 18px; }
+  .release-notes :is(ul,ol) { padding-left: 1.25em; }
+  .release-notes li { margin-bottom: 6px; }
+  .release-notes img { display: block; max-width: 100%; max-height: 420px; border: 1px solid var(--line-strong); border-radius: 12px; }
+  .release-notes pre { white-space: pre-wrap; }
+  .release-notes code { font: 14px var(--mono); background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+  .release-notes a { text-underline-offset: 3px; }
+  .release-notes a:hover { color: var(--accent); }
+  @media (max-width: 560px) {
+    .release-list summary { grid-template-columns: auto 1fr auto; gap: 10px; }
+    .release-notes { margin-left: 4px; }
+  }
   .get { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; margin-top: 72px; padding: 30px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); }
   .get-btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .get h2 { margin: 0 0 6px; color: inherit; }
@@ -184,11 +200,7 @@
 
   <section id="updates">
     <h2 lang="ru">Последние обновления</h2><h2 lang="en">Latest updates</h2>
-    <ul class="release-list">
-      <li><a href="https://github.com/qpsychocode/stub-releases/releases/tag/v0.1.18"><strong>0.1.18</strong><span lang="ru">У моделей появились свои логотипы. Уровни рассуждения идут от меньшего к большему.</span><span lang="en">Models have their own icons, and reasoning levels run from lowest to highest.</span></a></li>
-      <li><a href="https://github.com/qpsychocode/stub-releases/releases/tag/v0.1.17"><strong>0.1.17</strong><span lang="ru">Фото, видео и аудио открываются в чате. Для ссылок появился встроенный браузер.</span><span lang="en">View images and play video or audio in chat. Links open in the built-in browser.</span></a></li>
-      <li><a href="https://github.com/qpsychocode/stub-releases/releases/tag/v0.1.16"><strong>0.1.16</strong><span lang="ru">При смене модели сохраняется контекст беседы. Диктовка появляется прямо в черновике.</span><span lang="en">Keep the conversation context when switching models. Dictation appears in the draft as you speak.</span></a></li>
-    </ul>
+    <ul class="release-list"></ul>
     <p class="fine"><a href="https://github.com/qpsychocode/stub-releases/releases"><span lang="ru">Все выпуски на GitHub</span><span lang="en">All releases on GitHub</span></a></p>
   </section>
   <section class="get">
