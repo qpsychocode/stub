@@ -1,0 +1,138 @@
+// Render the real React components offline. No CLI, user profile or Electron window is needed.
+import assert from 'node:assert/strict'
+import { resolve } from 'node:path'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createServer } from 'vite'
+
+const server = await createServer({
+  configFile:false, appType:'custom', logLevel:'error',
+  server:{ middlewareMode:true, hmr:false, watch:null },
+  resolve:{alias:{'@shared':resolve('src/shared')}},
+  optimizeDeps:{noDiscovery:true,include:[]},
+  oxc:{jsx:{runtime:'automatic'}}
+})
+globalThis.window = {api:{}}
+try {
+  const { attachmentTargets } = await server.ssrLoadModule('/src/shared/markdown.ts')
+  const { ChatTurnView } = await server.ssrLoadModule('/src/renderer/src/components/ChatTurnView.tsx')
+  const { InputList, clipboardFiles } = await server.ssrLoadModule('/src/renderer/src/components/ChatInputs.tsx')
+  const screenshot = new File(['pixels'],'image.png',{type:'image/png'})
+  const doc = new File(['hello'],'paste.txt',{type:'text/plain'})
+  const items = [{kind:'file',getAsFile:()=>screenshot},{kind:'string'},{kind:'file',getAsFile:()=>null}]
+  assert.deepEqual(clipboardFiles({files:[],items}),[screenshot])
+  assert.deepEqual(clipboardFiles({files:[doc,screenshot],items}),[doc,screenshot])
+  assert.deepEqual(clipboardFiles({files:[],items:[{kind:'string'}]}),[])
+  const { PanelBoundary } = await server.ssrLoadModule('/src/renderer/src/components/PanelBoundary.tsx')
+  const { setLanguage } = await server.ssrLoadModule('/src/renderer/src/lib/i18n.ts')
+  const turn = {id:'turn',provider:'antigravity',accountName:'Antigravity',created:0,status:'done',message:'Как починить?'}
+  const render = (reply,data={})=>renderToStaticMarkup(createElement(ChatTurnView,{
+    turn:{...turn,reply,...data},children:[],canRetry:true,disabled:false
+  }))
+  const progress = render('',{status:'running',created:Date.now(),steps:[
+    {id:'prior',kind:'thinking',commentary:true,detail:'Earlier progress'},
+    {id:'note',kind:'thinking',commentary:true,detail:'Checking **results**'},
+    {id:'hidden',kind:'tool',title:'Private command',detail:'file-name.ts',status:'running'}
+  ]})
+  assert(progress.includes('Checking <strong>results</strong>') && progress.includes('aria-expanded="false"'))
+  assert(!progress.includes('Earlier progress'))
+  assert(!progress.includes('file-name.ts') && !progress.includes('Private command'))
+  const streaming = render('Final answer',{status:'running',created:Date.now(),steps:[{id:'p',kind:'thinking',commentary:true,detail:'Earlier progress'}]})
+  assert(streaming.includes('Final answer') && !streaming.includes('Earlier progress'))
+  assert(render('done',{elapsedMs:65000}).includes('01:05'))
+  const finished = render('done',{elapsedMs:3661000,steps:[{id:'p',kind:'thinking',commentary:true,detail:'Past progress'}]})
+  assert(finished.includes('01:01:01') && finished.includes('aria-expanded="false"') && !finished.includes('Past progress'))
+  const note = render('',{status:'running',created:Date.now(),steps:[{id:'n',kind:'thinking',commentary:true,detail:'[Готово](private/file.txt)\nSTUB_FORK {"token":"secret"}'}]})
+  assert(note.includes('Готово') && !note.includes('private/file.txt') && !note.includes('secret'))
+  const md = [
+    '# Отчёт', 'Готово **сейчас** и *позже*', 'ещё одна строка', '',
+    '- [x] первый','- [ ] второй','','> Важно','','| Что | Как |','| --- | ---: |','| Сеть | ОК |','',
+    '```ts','const text = "<b>без HTML</b>" // demo','[sample](private.md)','```','',
+    'См. `[ignored](example.txt)` и [документ](<docs/один два.txt>)', '',
+    '[ссылка](https://example.org/a) ![пиксель](https://example.org/1.gif)',
+    '[вредная](javascript:alert(1)) [локальная](file:///C:/test.ts)','','<script>alert(1)</script>'
+  ].join('\n')
+  assert.deepEqual([...attachmentTargets(md,10)],['docs/один два.txt'])
+  assert.deepEqual([...attachmentTargets('[a](1.txt) [a](1.txt) [b](2.txt) [c](3.txt)',2)],['1.txt','2.txt'])
+  const html = render(md)
+  for (const fragment of ['<h2>Отчёт</h2>','<strong>сейчас</strong>','<em>позже</em>','<br/>','<ul>','type="checkbox"','checked=""',
+    '<blockquote>','<table>','<th scope="col"','<td style="text-align:right"','syntax-keyword','syntax-comment','Копировать код',
+    'Копировать ответ','Изменить запрос','Создать ветку отсюда','href="https://example.org/a"','&lt;script&gt;','&lt;b&gt;']) {
+    assert(html.includes(fragment),'Missing React output: '+fragment)
+  }
+  assert(!/<script|href="(?:javascript:|file:)|src="https?:|<b>без/.test(html))
+  assert(render('x'.repeat(270000)).includes('reply-plain'))
+  assert(render('ответ\nSTUB_FORK {"token":"secret"',{status:'running'}).includes('ответ'))
+  assert(!render('ответ\nSTUB_FORK {"token":"secret"',{status:'running'}).includes('secret'))
+  const media = render('![Рисунок](img.png)',{attachments:[{id:'one',source:'img.png',name:'img.png'},{id:'two',source:'input/two',name:'скрин.png',origin:'ticket'}]})
+  assert(media.includes('stub-media://one/img.png') && media.includes('stub-media://two/'))
+  const image = {id:'image1',thumb:'data:image/png;base64,eA=='}
+  const list = (items,remote)=>renderToStaticMarkup(createElement(InputList,{
+    ticket:{images:[image]},inputs:{items},remote,disabled:false
+  }))
+  const draft = [{type:'ticket',ticketId:'one',image}]
+  assert(list([],false).includes('Прикрепить картинки тикета'))
+  assert(list(draft,false).includes('Убрать Картинка из тикета 1'))
+  assert(!list(draft,false).includes('Прикрепить картинки тикета'))
+  assert(list(draft,true).includes('выберите локальный профиль'))
+  assert(render('',{status:'error',error:'STUB_INPUT_MISSING'}).includes('Вложение недоступно'))
+  const panel = new PanelBoundary({name:'Чат',children:'Переписка',close(){}})
+  assert.equal(panel.render(),'Переписка')
+  panel.state = PanelBoundary.getDerivedStateFromError()
+  const fallback = renderToStaticMarkup(panel.render())
+  assert(fallback.includes('role="alert"') && fallback.includes('Обновить панель') && fallback.includes('Закрыть'))
+  const error = 'Eligibility check failed: Post "https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist": EOF'
+  const failed = render('',{status:'error',error:error+'\nAuthorization: Bearer abcsecret'})
+  assert(failed.includes('Связь с Antigravity') && failed.includes('Повторить запрос') && failed.includes('Технические подробности'))
+  assert(render('',{status:'error',error:error.replace('EOF','403 Forbidden')}).includes('Доступ запрещён'))
+  assert(render('',{status:'error',error:'Unexpected CLI output format'}).includes('Проверьте версию CLI'))
+  assert(failed.includes('<details>') && !failed.includes('abcsecret'))
+  assert(render('',{status:'running',retrying:{attempt:2,total:3}}).includes('Попытка 2 из 3'))
+  assert(render('',{status:'running',naming:true}).includes('Подбираю название'))
+  const unsent = render('',{status:'interrupted',unsent:true,error:'STUB_QUEUE_ENDED'})
+  assert(unsent.includes('Оно не отправлено.') && unsent.includes('Повторить запрос'))
+  assert(render('partial',{status:'error',error:'Agent timed out'}).includes('целый час'))
+  const pending = render('partial',{status:'error',error:'Agent timed out',savePending:true})
+  assert(pending.includes('partial') && pending.includes('целый час') && pending.includes('повторит сохранение'))
+  assert(pending.includes('Копировать ответ') && !pending.includes('Повторить запрос'))
+  assert(render('',{status:'error',error:'503 Service Unavailable'}).includes('временно недоступен'))
+  for (const [error,expected] of [
+    ['spawn agent ENOENT','Не найден CLI'], ['ECONNRESET','Проверьте соединение'],
+    ['invalid_api_key','Проверьте вход'], ['429','лимит запросов'], ['model_not_found','Модель недоступна'],
+    ['context_length_exceeded','не помещается в контекст'], ['ENOSPC','места на диске'],
+    ['Agent exited with code 9','Процесс агента прервался'], ['Agent returned no answer','Агент не вернул ответ'],
+    ['STUB_INPUT_MISSING','Вложение недоступно'], ['STUB_PROFILE_CHANGED','Профиль или папка проекта изменились']
+  ]) assert(render('',{status:'error',error}).includes(expected),error)
+  const unknown = render('part',{status:'error',error:'provider_fault_99 token=dontprint'})
+  assert(unknown.includes('Агент не завершил задачу') && !unknown.includes('dontprint'))
+  assert(unknown.includes('<details>') && unknown.indexOf('provider_fault_99')>unknown.indexOf('<details>'))
+  // Exercise the real retry handler without an Electron window or a CLI.
+  const retryClick = node => {
+    if (Array.isArray(node)) return node.map(retryClick).find(Boolean)
+    if (!node?.props) return
+    if (node.props.className?.includes('retry-request')) return node.props.onClick
+    return retryClick(node.props.children)
+  }
+  let confirms = 0, retries = 0, approve = false
+  window.confirm = () => { confirms++; return approve }
+  const button = data=>retryClick(ChatTurnView({turn:{...turn,status:'error',reply:'',...data},
+    children:[],canRetry:true,disabled:false,retry:()=>{retries++}}))
+  const retryTimedOut = button({error:'Agent timed out',workStarted:true})
+  retryTimedOut()
+  assert.deepEqual([confirms,retries],[1,0])
+  approve = true
+  retryTimedOut()
+  assert.deepEqual([confirms,retries],[2,1])
+  button({error:'spawn agent ENOENT'})()
+  assert.deepEqual([confirms,retries],[2,2])
+  assert.equal(button({error:'Agent timed out',savePending:true}),undefined)
+  assert(!render('ok').includes('Повторить запрос'))
+  setLanguage('en')
+  assert(render('done',{savePending:true}).includes('retry saving'))
+  const en = render('',{status:'error',error})
+  assert(en.includes('Retry request') && en.includes('Technical details') && en.includes('while checking access'))
+  console.log('PASS React rendering, Markdown, code, safe links, media, localized errors, retry and title progress')
+} finally {
+  delete globalThis.window
+  await server.close()
+}

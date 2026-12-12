@@ -1,0 +1,6 @@
+.panel-error { flex: 1; align-self: stretch; min-width: 0; min-height: 0; display: grid; place-content: center; justify-items: center; padding: 20px; gap: 8px; overflow: auto; }
+.panel-error strong { font: 600 16px var(--ui); }
+.panel-error p { color: var(--muted); text-align: center; }
+.panel-error div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.panel-error button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 6px; }
+.panel-error button:hover { background: var(--hover); }
