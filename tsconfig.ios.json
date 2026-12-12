@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.web.json",
+  "compilerOptions": { "types": ["vite/client"] },
+  "include": ["ios/web/**/*", "src/shared/**/*"]
+}
