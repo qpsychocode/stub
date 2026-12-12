@@ -279,20 +279,24 @@
     <ol class="proc">
       <li><strong>Подключи профиль.</strong> Открой «Чат → Подключения → Найти CLI и профили». Для удалённой машины выбери SSH и укажи хост с настроенным доступом. Отметь аккаунты, с которыми хочешь работать.</li>
       <li><strong>Начни разговор.</strong> Напиши сообщение или перетащи тикет в черновик. По щелчку на тикете открывается его текст. Разговор появится в истории проекта после первой отправки.</li>
-      <li><strong>Выбери модель.</strong> Нажми на имя агента под полем сообщения. Слева выбери харнесс, справа — профиль, модель и один из её уровней рассуждения, если они доступны. Чтобы сменить модель посреди разговора, открой то же меню. Переписка сохранится.</li>
+      <li><strong>Выбери модель.</strong> Нажми на имя агента под полем сообщения. Слева выбери харнесс и при необходимости укажи профиль. Наведи указатель на модель и нажми на уровень рассуждения в списке справа. С клавиатуры нажми → на модели, выбери уровень стрелками и нажми Enter. Если у модели нет уровней, просто нажми на неё. Чтобы сменить модель посреди разговора, открой то же меню. Переписка сохранится.</li>
       <li><strong>Надиктуй сообщение.</strong> У микрофона выбери локальную модель STUB или поддерживаемый профиль, например Codex, Claude или Antigravity. Перед отправкой текст можно поправить в черновике.</li>
-      <li><strong>Открой вложение.</strong> Нажми на картинку, чтобы увеличить её. У видео и аудио есть управление воспроизведением. Правой кнопкой открой меню файла или скопируй адрес ссылки.</li>
+      <li><strong>Открой вложение.</strong> Нажми на картинку, чтобы увеличить её. У видео и аудио есть управление воспроизведением. Открой PDF и код рядом с чатом. Правой кнопкой или через «…» скопируй файл, его путь или покажи файл в папке.</li>
+      <li><strong>Открой браузер.</strong> Нажми на глобус. Введи адрес или запрос для DuckDuckGo. Чтобы поручить поиск локальному агенту, напиши «Найди документацию в браузере STUB». Проверь запрос и разреши открыть отдельное окно. Нажатия и ввод требуют подтверждения. Закрой окно, чтобы остановить управление.</li>
     </ol>
+    <p>Чтобы отменить правку черновика, нажми Ctrl+Z. Для повтора подойдут Ctrl+Y и Ctrl+Shift+Z. На Mac используй ⌘Z и ⇧⌘Z. У каждого открытого чата своя история правок до отправки.</p>
     <p>Нажми <strong>Субагент</strong> у поля ввода и выбери профиль, модель и уровень рассуждения, если он доступен. STUB запомнит выбор для этого чата на устройстве. Основной агент сам решит, какую часть работы передать. Выбор можно изменить даже во время ответа, он применится к новым подсессиям. Например, попроси Antigravity составить план, поручить код GPT через Codex и проверить результат. Другой профиль получит задание, связанный тикет и доступ к проекту. Можно продолжать чат, пока работает подсессия. Когда ответ придёт, основной агент продолжит сам.</p>
   </div>
   <div lang="en">
     <ol class="proc">
       <li><strong>Connect a profile.</strong> In Chat, open Connections and search for CLIs and profiles. For a remote machine, choose SSH and enter a configured host. Select the accounts to connect.</li>
       <li><strong>Start a conversation.</strong> Type a message or drag a ticket into the draft. Clicking a ticket expands its text. The conversation appears in project history after you send the first message.</li>
-      <li><strong>Choose a model.</strong> Click the agent name below the draft. Choose a harness on the left, then a profile, model and a supported reasoning level on the right. Use the same menu to switch models during a conversation and keep its history.</li>
+      <li><strong>Choose a model.</strong> Click the agent name below the draft. Choose a harness on the left and a profile if needed. Hover over a model to see reasoning levels on the right. You can also press → on a focused model, move with the arrow keys and press Enter. Click a model directly if it has no levels. Use the same menu to switch models during a conversation and keep its history.</li>
       <li><strong>Dictate.</strong> Beside the microphone, select a local STUB speech model or a supported profile such as Codex, Claude or Antigravity. Edit the draft before sending it.</li>
-      <li><strong>Open an attachment.</strong> Click an image to enlarge it or play video and audio in the reply. Right-click a file for more actions or a link to copy its address.</li>
+      <li><strong>Open an attachment.</strong> Click an image to enlarge it or play video and audio in the reply. Read PDFs and code beside the chat. Right-click or use “…” to copy the file, copy its path or reveal it in its folder.</li>
+      <li><strong>Browse the web.</strong> Click the globe and enter an address or a DuckDuckGo search. Try asking a local agent to find documentation in the STUB browser. Check the request and approve a separate window. Clicks and typing require confirmation. Close the window to stop control.</li>
     </ol>
+    <p>Press Ctrl+Z to undo a draft edit and Ctrl+Y or Ctrl+Shift+Z to redo. On Mac use ⌘Z and ⇧⌘Z. Each open chat keeps its own undo history until you send.</p>
     <p>Select <strong>Subagent</strong> in the composer and choose a default profile, model and reasoning level for this chat. The main agent decides when to delegate. You can change the default during a response. Changes apply to new sessions only. For example, ask Antigravity to plan the work, have GPT write the code through Codex, then review the result. A different profile receives the task, linked ticket and project access. Keep chatting while it works. The parent agent resumes automatically when the result arrives.</p>
   </div>
   <a data-preview href="chat.webp"><img src="chat.webp" loading="lazy" width="1360" height="860" style="display:block;width:100%;height:auto;border-radius:12px" alt="STUB · чат с Codex / Codex chat"></a>
@@ -1067,7 +1071,7 @@
     <ol class="proc">
       <li>Открой  → «Об этом Mac». Для сборки с сайта нужен Mac с чипом Apple M и macOS 13 или новее.</li>
       <li>Скачай STUB-arm64.dmg из <a href="https://github.com/qpsychocode/stub-releases/releases/latest">официального релиза</a>. Перенеси STUB в «Программы», извлеки образ и открой STUB из «Программ».</li>
-      <li>У версии 0.1.24 нет подписи Developer ID. Если Apple не может проверить разработчика, сначала сверь SHA-256 файла с релизом. Только если доверяешь этой копии, открой «Системные настройки» → «Конфиденциальность и безопасность» и подтверди запуск STUB. <a href="https://support.apple.com/ru-ru/102445">Инструкция Apple</a>.</li>
+      <li>У версии 0.1.26 нет подписи Developer ID. Если Apple не может проверить разработчика, сначала сверь SHA-256 файла с релизом. Только если доверяешь этой копии, открой «Системные настройки» → «Конфиденциальность и безопасность» и подтверди запуск STUB. <a href="https://support.apple.com/ru-ru/102445">Инструкция Apple</a>.</li>
       <li>При сообщении о повреждении или вредоносном ПО остановись. Не отключай защиту. Проверь версию, источник загрузки и точный текст предупреждения.</li>
     </ol>
     <ul>
@@ -1081,7 +1085,7 @@
     <ol class="proc">
       <li>Open  → About This Mac. The build on this site requires Apple silicon and macOS 13 or later.</li>
       <li>Download STUB-arm64.dmg from the <a href="https://github.com/qpsychocode/stub-releases/releases/latest">official release</a>. Drag STUB to Applications, eject the disk image and launch STUB from Applications.</li>
-      <li>Version 0.1.24 has no Developer ID signature. If Apple cannot verify the developer, first check the file’s SHA-256 against the release. Only if you trust this copy, open System Settings → Privacy &amp; Security and approve STUB. <a href="https://support.apple.com/en-us/102445">Apple’s guide</a>.</li>
+      <li>Version 0.1.26 has no Developer ID signature. If Apple cannot verify the developer, first check the file’s SHA-256 against the release. Only if you trust this copy, open System Settings → Privacy &amp; Security and approve STUB. <a href="https://support.apple.com/en-us/102445">Apple’s guide</a>.</li>
       <li>If macOS reports damage or malware, stop. Keep security protections enabled and check the version, download source and exact alert.</li>
     </ol>
     <ul>
