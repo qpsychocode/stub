@@ -6,9 +6,9 @@
 
 **[Скачать для Windows x64](https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-Setup.exe)** · **[macOS · Apple Silicon](https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-arm64.dmg)** · **[macOS · Intel](https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-x64.dmg)**
 
-[Что нового](https://github.com/qpsychocode/stub-releases/releases/latest) · [История версий](https://github.com/qpsychocode/stub-releases/releases) · [Сайт и видео](https://stub-voice.vercel.app)
+[Безопасность](docs/security-audit.md) · [Что нового](https://github.com/qpsychocode/stub-releases/releases/latest) · [История версий](https://github.com/qpsychocode/stub-releases/releases) · [Сайт и видео](https://stub-voice.vercel.app)
 
-**Установка на Mac** требует macOS 13 или новее. Для чипов Apple M выбирайте Apple Silicon, для процессоров Intel — Intel. Откройте DMG, перенесите STUB в «Программы», извлеките образ и запустите установленную копию. В версии 0.1.21 нет подписи Developer ID. Если macOS не может проверить разработчика, [сверьте файл и проверьте сообщение системы](docs/macos.md).
+**Установка на Mac** требует macOS 13 или новее. Для чипов Apple M выбирайте Apple Silicon, для процессоров Intel — Intel. Откройте DMG, перенесите STUB в «Программы», извлеките образ и запустите установленную копию. В версии 0.1.22 нет подписи Developer ID. Если macOS не может проверить разработчика, [сверьте файл и проверьте сообщение системы](docs/macos.md).
 
 ![Доска STUB. В проекте «Атлас» задачи распределены по статусам, справа видны приложения и терминалы для работы с тикетом.](docs/images/board.png)
 
@@ -71,16 +71,16 @@ STUB ищет устройства через публичную сеть [Hyper
 
 Команда `npm run native` пересобирает модуль отдельно. Как проверить расход памяти, запуск, диктовку и подсчёт токенов, описано в [методике измерений](docs/performance.md).
 
-Для воспроизводимой сборки 0.1.21 используйте ревизию, из которой собраны опубликованные установщики. В CI используется Node.js 24.
+Для воспроизводимой сборки 0.1.22 используйте ревизию, из которой собраны опубликованные установщики. В CI используется Node.js 24.
 
 ```bash
 git clone https://github.com/qpsychocode/stub.git
 cd stub
-git checkout v0.1.21
+git checkout v0.1.22
 npm ci
 npm run dev
 ```
 
 Команда `npm run typecheck` проверяет типы. Тест `node scripts/sync-smoke.mjs` проверяет обнаружение устройств и обмен сообщениями в изолированной сети. Для проверки чатов в отдельном профиле Electron выполните `npm run build`, затем `node scripts/chat-smoke.mjs`.
 
-[Исходники 0.1.21](https://github.com/qpsychocode/stub/tree/v0.1.21) · [Как оформляются выпуски](docs/RELEASING.md) · [Лицензия MIT](LICENSE)
+[Исходники 0.1.22](https://github.com/qpsychocode/stub/tree/v0.1.22) · [Как оформляются выпуски](docs/RELEASING.md) · [Лицензия MIT](LICENSE)

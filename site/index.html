@@ -168,9 +168,9 @@
     <details class="fine">
       <summary><span lang="ru">Как открыть STUB на Mac</span><span lang="en">How to open STUB on Mac</span></summary>
       <p lang="ru">Для чипов Apple M выбери Apple Silicon, для процессоров Intel — Intel. При переходе с 0.1.20 закрой STUB через ⌘Q, открой DMG, перенеси STUB в «Программы» и извлеки образ. Запусти STUB из «Программ».</p>
-      <p lang="ru">У выпуска 0.1.21 нет подписи Developer ID. Если macOS не может проверить разработчика, <a href="guide.html#mac">сверь файл и проверь сообщение системы</a>.</p>
+      <p lang="ru">У выпуска 0.1.22 нет подписи Developer ID. Если macOS не может проверить разработчика, <a href="guide.html#mac">сверь файл и проверь сообщение системы</a>.</p>
       <p lang="en">Choose Apple Silicon for Apple M chips or Intel for Intel processors. When upgrading from 0.1.20, quit STUB with ⌘Q, open the DMG, drag STUB to Applications and eject the disk image. Launch STUB from Applications.</p>
-      <p lang="en">Version 0.1.21 has no Developer ID signature. If macOS cannot verify the developer, <a href="guide.html#mac">verify the download and check the warning</a>.</p>
+      <p lang="en">Version 0.1.22 has no Developer ID signature. If macOS cannot verify the developer, <a href="guide.html#mac">verify the download and check the warning</a>.</p>
     </details>
     <p class="fine"><a href="https://github.com/qpsychocode/stub-releases/releases/latest"><span lang="ru">Что нового в последней версии</span><span lang="en">Latest release notes</span></a> · <a href="guide.html#mac"><span lang="ru">Установка на macOS 13+</span><span lang="en">Install on macOS 13+</span></a> · MIT</p>
     </div>
@@ -224,9 +224,9 @@
     <details class="fine">
       <summary><span lang="ru">Как открыть STUB на Mac</span><span lang="en">How to open STUB on Mac</span></summary>
       <p lang="ru">Для чипов Apple M выбери Apple Silicon, для процессоров Intel — Intel. При переходе с 0.1.20 закрой STUB через ⌘Q, открой DMG, перенеси STUB в «Программы» и извлеки образ. Запусти STUB из «Программ».</p>
-      <p lang="ru">У выпуска 0.1.21 нет подписи Developer ID. Если macOS не может проверить разработчика, <a href="guide.html#mac">сверь файл и проверь сообщение системы</a>.</p>
+      <p lang="ru">У выпуска 0.1.22 нет подписи Developer ID. Если macOS не может проверить разработчика, <a href="guide.html#mac">сверь файл и проверь сообщение системы</a>.</p>
       <p lang="en">Choose Apple Silicon for Apple M chips or Intel for Intel processors. When upgrading from 0.1.20, quit STUB with ⌘Q, open the DMG, drag STUB to Applications and eject the disk image. Launch STUB from Applications.</p>
-      <p lang="en">Version 0.1.21 has no Developer ID signature. If macOS cannot verify the developer, <a href="guide.html#mac">verify the download and check the warning</a>.</p>
+      <p lang="en">Version 0.1.22 has no Developer ID signature. If macOS cannot verify the developer, <a href="guide.html#mac">verify the download and check the warning</a>.</p>
     </details>
   </section>
 
@@ -236,24 +236,6 @@
     <span lang="en">An independent project, not affiliated with Anthropic or OpenAI.</span>
   </footer>
 </div>
-<script>
-  (function () {
-    var root = document.documentElement;
-    document.querySelectorAll('a[href$=".dmg"]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        link.closest('section').querySelector('details.fine').open = true;
-      });
-    });
-    function apply(l) { root.dataset.lang = l; root.lang = l; }
-    var saved = null;
-    try { saved = localStorage.getItem('stub-lang'); } catch (e) {}
-    apply(saved || (/^ru|^uk|^be|^kk/i.test(navigator.language || '') ? 'ru' : 'en'));
-    document.getElementById('lang').addEventListener('click', function () {
-      var next = root.dataset.lang === 'ru' ? 'en' : 'ru';
-      apply(next);
-      try { localStorage.setItem('stub-lang', next); } catch (e) {}
-    });
-  })();
-</script>
+<script src="home.js"></script>
 </body>
 </html>

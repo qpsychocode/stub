@@ -1068,7 +1068,7 @@
     <ol class="proc">
       <li>Открой  → «Об этом Mac». Для чипа Apple M выбирай Apple Silicon, для процессора Intel — Intel. Нужна macOS 13 или новее.</li>
       <li>Скачай DMG из <a href="https://github.com/qpsychocode/stub-releases/releases/latest">официального релиза</a>. Перенеси STUB в «Программы», извлеки образ и открой STUB из «Программ».</li>
-      <li>У версии 0.1.21 нет подписи Developer ID. Если Apple не может проверить разработчика, сначала сверь SHA-256 файла с релизом. Только если доверяешь этой копии, открой «Системные настройки» → «Конфиденциальность и безопасность» и подтверди запуск STUB. <a href="https://support.apple.com/ru-ru/102445">Инструкция Apple</a>.</li>
+      <li>У версии 0.1.22 нет подписи Developer ID. Если Apple не может проверить разработчика, сначала сверь SHA-256 файла с релизом. Только если доверяешь этой копии, открой «Системные настройки» → «Конфиденциальность и безопасность» и подтверди запуск STUB. <a href="https://support.apple.com/ru-ru/102445">Инструкция Apple</a>.</li>
       <li>При сообщении о повреждении или вредоносном ПО остановись. Не отключай защиту. Проверь версию, источник загрузки и точный текст предупреждения.</li>
     </ol>
     <ul>
@@ -1082,7 +1082,7 @@
     <ol class="proc">
       <li>Open  → About This Mac. Choose Apple Silicon for an Apple M chip or Intel for an Intel processor. STUB requires macOS 13 or later.</li>
       <li>Download the DMG from the <a href="https://github.com/qpsychocode/stub-releases/releases/latest">official release</a>. Drag STUB to Applications, eject the disk image and launch STUB from Applications.</li>
-      <li>Version 0.1.21 has no Developer ID signature. If Apple cannot verify the developer, first check the file’s SHA-256 against the release. Only if you trust this copy, open System Settings → Privacy &amp; Security and approve STUB. <a href="https://support.apple.com/en-us/102445">Apple’s guide</a>.</li>
+      <li>Version 0.1.22 has no Developer ID signature. If Apple cannot verify the developer, first check the file’s SHA-256 against the release. Only if you trust this copy, open System Settings → Privacy &amp; Security and approve STUB. <a href="https://support.apple.com/en-us/102445">Apple’s guide</a>.</li>
       <li>If macOS reports damage or malware, stop. Keep security protections enabled and check the version, download source and exact alert.</li>
     </ol>
     <ul>
@@ -1149,46 +1149,6 @@
     <span lang="en">An independent project, not affiliated with Anthropic or OpenAI.</span>
   </footer>
 </div>
-<script>
-  (function () {
-    var root = document.documentElement;
-    var TITLES = { ru: 'STUB: инструкция', en: 'STUB: user guide' };
-    function apply(l) { root.dataset.lang = l; root.lang = l; document.title = TITLES[l]; }
-    var saved = null;
-    try { saved = localStorage.getItem('stub-lang'); } catch (e) {}
-    apply(saved || (/^ru|^uk|^be|^kk/i.test(navigator.language || '') ? 'ru' : 'en'));
-    document.getElementById('lang').addEventListener('click', function () {
-      var next = root.dataset.lang === 'ru' ? 'en' : 'ru';
-      apply(next);
-      try { localStorage.setItem('stub-lang', next); } catch (e) {}
-    });
-
-    // Table of contents: a sticky list on wide screens, a collapsible block on narrow ones.
-    var toc = document.getElementById('toc');
-    var wide = window.matchMedia('(min-width: 1000px)');
-    function syncToc() { toc.open = wide.matches; }
-    syncToc();
-    if (wide.addEventListener) wide.addEventListener('change', syncToc);
-    var links = {};
-    toc.querySelectorAll('a').forEach(function (a) {
-      links[a.getAttribute('href').slice(1)] = a;
-      a.addEventListener('click', function () { if (!wide.matches) toc.open = false; });
-    });
-    var current = null;
-    function mark(id) {
-      if (current === id || !links[id]) return;
-      if (current) { links[current].classList.remove('on'); links[current].removeAttribute('aria-current'); }
-      current = id;
-      links[id].classList.add('on');
-      links[id].setAttribute('aria-current', 'true');
-    }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
-      }, { rootMargin: '-15% 0px -75% 0px' });
-      document.querySelectorAll('section.s').forEach(function (s) { io.observe(s); });
-    }
-  })();
-</script>
+<script src="guide.js"></script>
 </body>
 </html>
