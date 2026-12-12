@@ -46,7 +46,6 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 14px; font: 600 16px/1.1 var(--ui); text-decoration: none; transition: transform .18s ease; }
   .btn:hover { transform: translateY(-2px); }
   .primary { background: var(--accent); color: var(--on-accent); }
-  .ghost { border: 1.5px solid var(--line-strong); }
   .fine { margin: 14px 0 0; font: 400 12px/1.6 var(--mono); color: var(--muted); }
 
   .hero { padding-block: 34px 8px; }
@@ -251,7 +250,7 @@
       <li><strong>Установка.</strong>
         <ul>
           <li><strong>Windows</strong> — скачай STUB-Setup.exe из официального релиза. Если появится предупреждение, проверь источник и контрольную сумму файла.</li>
-          <li><strong>macOS 13+</strong> — выбери DMG для своего Mac и перенеси STUB в «Программы». <a href="#mac">Подробнее о первом запуске</a>.</li>
+          <li><strong>macOS 13+</strong> — скачай DMG для Apple Silicon и перенеси STUB в «Программы». <a href="#mac">Подробнее о первом запуске</a>.</li>
         </ul></li>
       <li><strong>Модель распознавания речи.</strong> При первом запуске её нет (в заголовке окна горит <span class="chip mono">НЕТ МОДЕЛИ</span>). Открой ⚙ Настройки → вкладка «Голос» → «Модель распознавания» → «Скачать» у модели с бейджем «Рекомендуем». После скачивания модель включается сама. Подробно: раздел <a href="#models">«Модели»</a>.</li>
       <li><strong>Первый тикет.</strong> Нажми <kbd>Ctrl</kbd>+<kbd>N</kbd> (или кнопку микрофона внизу), скажи задачу, нажми <kbd>Enter</kbd>, проверь текст, <kbd>Enter</kbd> ещё раз. Тикет появится в колонке «Не начато».</li>
@@ -264,7 +263,7 @@
       <li><strong>Install.</strong>
         <ul>
           <li><strong>Windows</strong> — download STUB-Setup.exe from the official release. If Windows shows a warning, verify the download source and file checksum.</li>
-          <li><strong>macOS 13+</strong> — choose the DMG for your Mac and drag STUB to Applications. <a href="#mac">First launch instructions</a>.</li>
+          <li><strong>macOS 13+</strong> — download the Apple silicon DMG and drag STUB to Applications. <a href="#mac">First launch instructions</a>.</li>
         </ul></li>
       <li><strong>Speech model.</strong> There is none on first launch (the window title shows <span class="chip mono">NO MODEL</span>). Open ⚙ Settings → the “Voice” tab → “Speech model” → “Download” on the model with the “Recommended” badge. Once downloaded, the model switches on by itself. Details: section <a href="#models">“Speech models”</a>.</li>
       <li><strong>First ticket.</strong> Press <kbd>Ctrl</kbd>+<kbd>N</kbd> (or the microphone button at the bottom), say the task, press <kbd>Enter</kbd>, check the text, press <kbd>Enter</kbd> again. The ticket lands in the “To do” column.</li>
@@ -1066,8 +1065,8 @@
   <h2><b class="num">15</b><span lang="ru">macOS: отличия</span><span lang="en">macOS differences</span><a class="anchor" href="#mac" aria-label="Ссылка на раздел / Link to section">#</a></h2>
   <div lang="ru">
     <ol class="proc">
-      <li>Открой  → «Об этом Mac». Для чипа Apple M выбирай Apple Silicon, для процессора Intel — Intel. Нужна macOS 13 или новее.</li>
-      <li>Скачай DMG из <a href="https://github.com/qpsychocode/stub-releases/releases/latest">официального релиза</a>. Перенеси STUB в «Программы», извлеки образ и открой STUB из «Программ».</li>
+      <li>Открой  → «Об этом Mac». Для сборки с сайта нужен Mac с чипом Apple M и macOS 13 или новее.</li>
+      <li>Скачай STUB-arm64.dmg из <a href="https://github.com/qpsychocode/stub-releases/releases/latest">официального релиза</a>. Перенеси STUB в «Программы», извлеки образ и открой STUB из «Программ».</li>
       <li>У версии 0.1.23 нет подписи Developer ID. Если Apple не может проверить разработчика, сначала сверь SHA-256 файла с релизом. Только если доверяешь этой копии, открой «Системные настройки» → «Конфиденциальность и безопасность» и подтверди запуск STUB. <a href="https://support.apple.com/ru-ru/102445">Инструкция Apple</a>.</li>
       <li>При сообщении о повреждении или вредоносном ПО остановись. Не отключай защиту. Проверь версию, источник загрузки и точный текст предупреждения.</li>
     </ol>
@@ -1080,8 +1079,8 @@
   </div>
   <div lang="en">
     <ol class="proc">
-      <li>Open  → About This Mac. Choose Apple Silicon for an Apple M chip or Intel for an Intel processor. STUB requires macOS 13 or later.</li>
-      <li>Download the DMG from the <a href="https://github.com/qpsychocode/stub-releases/releases/latest">official release</a>. Drag STUB to Applications, eject the disk image and launch STUB from Applications.</li>
+      <li>Open  → About This Mac. The build on this site requires Apple silicon and macOS 13 or later.</li>
+      <li>Download STUB-arm64.dmg from the <a href="https://github.com/qpsychocode/stub-releases/releases/latest">official release</a>. Drag STUB to Applications, eject the disk image and launch STUB from Applications.</li>
       <li>Version 0.1.23 has no Developer ID signature. If Apple cannot verify the developer, first check the file’s SHA-256 against the release. Only if you trust this copy, open System Settings → Privacy &amp; Security and approve STUB. <a href="https://support.apple.com/en-us/102445">Apple’s guide</a>.</li>
       <li>If macOS reports damage or malware, stop. Keep security protections enabled and check the version, download source and exact alert.</li>
     </ol>
@@ -1139,7 +1138,6 @@
     <div class="get-btns">
       <a class="btn primary" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.469L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg><span lang="ru">Скачать для Windows</span><span lang="en">Download for Windows</span></a>
       <a class="btn primary" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span lang="ru">Скачать для macOS · Apple Silicon</span><span lang="en">Download for macOS · Apple Silicon</span></a>
-      <a class="btn ghost" href="https://github.com/qpsychocode/stub-releases/releases/latest/download/STUB-x64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS · Intel</a>
     </div>
   </section>
 

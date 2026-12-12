@@ -89,8 +89,14 @@
     template.innerHTML = release.html;
     const heading = template.content.firstElementChild;
     if (heading?.matches('h1,h2,h3') && heading.textContent.trim() === release.summary) heading.remove();
+    // Older GitHub releases list extra downloads separated by middle dots.
+    for (const link of template.content.querySelectorAll('a[href$="/STUB-x64.dmg"]')) {
+      const separator = link.previousSibling;
+      if (separator?.nodeType === Node.TEXT_NODE) separator.data = separator.data.replace(/\s*·\s*$/, '');
+      link.remove();
+    }
     copyContent(template.content, notes);
-    if (!notes.childElementCount && !notes.textContent.trim()) notes.append(element('p', release.text));
+    if (!notes.childElementCount && !notes.textContent.trim()) notes.append(element('p', release.text.replace(/ · (?:\[macOS · Intel\]\([^)]+\)|macOS · Intel)/g, '')));
     const original = element('a');
     original.className = 'fine';
     original.href = release.url;
