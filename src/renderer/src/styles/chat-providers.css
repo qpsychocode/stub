@@ -1,0 +1,92 @@
+.provider-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+}
+.provider-field .socket-logo {
+  width: 17px;
+  height: 17px;
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+}
+.connection-layout .provider-field select {
+  width: 100%;
+  padding-left: 35px;
+  cursor: pointer;
+}
+
+/* Preserve the native select's keyboard, accessibility and focus behavior. */
+.provider-field select,
+.provider-field select::picker(select) {
+  appearance: base-select;
+}
+.provider-field select::picker(select) {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 4px;
+  margin-block: 4px;
+  box-shadow: var(--shadow-card);
+  font: 13px var(--ui);
+}
+.provider-field option {
+  padding: 7px 8px;
+  border-radius: 6px;
+  gap: 8px;
+}
+.provider-field option:is(:hover, :focus-visible, :checked) { background: var(--hover); }
+.provider-field option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+.provider-field option::before {
+  content: '';
+  width: 17px;
+  height: 17px;
+  background: var(--provider-icon) center / contain no-repeat;
+}
+.provider-field [value=codex] { --provider-icon: url('../assets/harnesses/codex.svg'); }
+.provider-field [value=claude] { --provider-icon: url('../assets/harnesses/claude.svg'); }
+.provider-field [value=antigravity] { --provider-icon: url('../assets/harnesses/antigravity.png'); }
+.provider-field [value=opencode] { --provider-icon: url('../assets/harnesses/opencode.svg'); }
+.provider-field [value=droid] { --provider-icon: url('../assets/harnesses/droid.svg'); }
+.provider-field [value=custom] {
+  --provider-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='3'/%3E%3Cpath d='m6 9 3 3-3 3m6 0h5'/%3E%3C/svg%3E");
+}
+.provider-field :is([value=opencode], [value=custom])::before {
+  mask: var(--provider-icon) center / contain no-repeat;
+  background: currentColor;
+}
+.model-quota .quota-pool { margin-top: 16px; }
+.api-preset [value=openai] { --provider-icon: url('../assets/harnesses/openai.svg'); }
+.api-preset [value=anthropic] { --provider-icon: url('../assets/harnesses/claude.svg'); }
+.api-preset [value=deepseek] { --provider-icon: url('../assets/harnesses/deepseek.svg'); }
+.api-preset [value=gemini] { --provider-icon: url('../assets/harnesses/gemini-model.svg'); }
+.api-preset [value=openrouter] { --provider-icon: url('../assets/harnesses/openrouter.svg'); }
+.api-preset [value=mistral] { --provider-icon: url('../assets/harnesses/mistral.svg'); }
+.api-preset [value=custom] {
+  --provider-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z'/%3E%3C/svg%3E");
+}
+.api-preset [value=openai]::before {
+  mask: var(--provider-icon) center / contain no-repeat;
+  background: currentColor;
+}
+.connection-layout aside .api-account,
+.connection-layout aside .add-api { display: flex; align-items: center; gap: 7px; }
+.connection-layout .api-account .socket-logo { width: 17px; height: 17px; }
+.api-account span, .api-address label { min-width: 0; flex: 1; }
+.api-account small, .api-model-origin { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.api-model-origin { display: block; color: var(--muted); margin: 0 8px 6px; }
+.connection-layout form:has(.api-preset) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.connection-layout form:has(.api-preset) footer { margin-top: auto; padding-top: 6px; }
+.api-address { display: flex; gap: 6px; align-items: end; }
+.api-address .chat-quiet { font-size: 12px; }
+.api-address input:read-only { color: var(--muted); }
+.api-notice { line-height: 1.5; margin: 2px 0 0; }
+.agent-choice .api-tag { font: 10px var(--mono); border: 1px solid var(--line); padding: 1px 4px; border-radius: 4px; }
+.agent-choice:has(.api-tag) strong { max-width: 12em; overflow: hidden; text-overflow: ellipsis; }
