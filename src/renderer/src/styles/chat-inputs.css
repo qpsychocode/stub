@@ -1,0 +1,13 @@
+.chat-input-list, .sent-inputs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chat-input-list { margin: 0 4px 6px; max-height: 120px; overflow-y: auto; }
+.chat-input-list > .chat-quiet { padding: 5px 8px; color: var(--muted); font-size: 12px; }
+.chat-input { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 6px; max-width: min(230px,100%); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; font-size: 12px; }
+.chat-input img { width: 30px; height: 30px; border-radius: 4px; object-fit: cover; }
+.chat-input > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-input > :not(span) { flex-shrink: 0; }
+.chat-input button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; color: var(--muted); }
+.chat-input button:hover { color: var(--ink); background: var(--hover); }
+.sent-inputs { justify-content: flex-end; margin-top: 6px; }
+.sent-inputs .reply-file { max-width: min(280px,100%); margin: 0; }
+.sent-inputs .reply-image img { max-height: 160px; }
+.chat-tools input[type=file][hidden] { display: none; }

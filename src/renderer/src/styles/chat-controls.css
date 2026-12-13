@@ -1,0 +1,51 @@
+.chat-start { display:flex; gap:5px; }
+.chat-start .new-chat { flex:1; }
+.chat-import-button, .chat-import header button {
+  display:grid; place-items:center; width:38px; border-radius:8px;
+  color:var(--muted); border:1px solid var(--line); background:var(--surface);
+}
+.chat-import-button:hover, .chat-import header button:hover,
+.chat-layout-menu button:hover { color:var(--ink); background:var(--hover); }
+.chat-layout-menu { padding:4px; }
+.chat-layout-menu button { display:flex; align-items:center; gap:10px; padding:9px; border-radius:6px; width:100%; font-size:13px; }
+.worker-badge { display:inline-flex; align-items:center; gap:5px; max-width:44%; flex:none; color:var(--muted); }
+.worker-badge small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:11px/1.5 var(--ui); }
+.worker-badge .socket-logo, .agent-row small .socket-logo { width:15px; height:15px; flex:none; }
+.agent-row small .socket-logo { display:inline-block; margin-right:6px; vertical-align:middle; }
+.chat-send-actions .chat-voice { margin:0; }
+.chat-import {
+  background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); border-radius:14px;
+  box-shadow:var(--shadow-pop); width:min(464px,94vw); max-height:90vh; padding:20px;
+}
+.chat-import::backdrop { background:var(--scrim); }
+.chat-import header, .chat-import footer, .chat-import section > strong { display:flex; align-items:center; gap:10px; }
+.chat-import header { margin-bottom:18px; }
+.chat-import h2 { margin:0; font:600 16px var(--ui); }
+.chat-import header button { margin-left:auto; height:28px; width:28px; border:0; }
+.chat-import form, .chat-import section { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); }
+.chat-import label { display:grid; gap:6px; font-size:12px; }
+.chat-import input, .chat-import select {
+  color:var(--ink); width:100%; font:13px var(--ui); padding:10px; border:1px solid var(--line-strong);
+  border-radius:8px; background:var(--bg); user-select:text;
+}
+.chat-import p, .chat-import small { margin:0; font:12px/1.55 var(--ui); color:var(--muted); }
+.chat-import footer { justify-content:space-between; }
+.chat-import > p { margin-top:12px; }
+.chat-import [role=alert] { color:var(--danger,var(--accent)); }
+.import-list { max-height:39vh; overflow-y:auto; display:grid; gap:4px; }
+.import-list button { display:flex; gap:12px; padding:10px; border-radius:8px; text-align:left; border:1px solid transparent; }
+.import-list button:is(:hover,[aria-pressed=true]) { background:var(--hover); }
+.import-list button[aria-pressed=true] { border-color:var(--accent); }
+.import-list .socket-logo { width:18px; height:18px; flex:none; }
+.import-list span { display:grid; gap:3px; overflow-wrap:anywhere; }
+
+.chat-turn .child-link { margin:5px 5px 0 0; max-width:100%; overflow-wrap:anywhere; }
+.child-link .worker-badge { max-width:min(65%,220px); }
+.history-row .history-item:has(.worker-badge) {
+  display:grid; grid-template-columns:16px minmax(0,1fr); grid-template-rows:16px 14px;
+  column-gap:6px; row-gap:0; height:32px; padding-block:1px;
+}
+.history-item .worker-badge { display:contents; }
+.history-item .worker-badge .socket-logo { grid-column:1; grid-row:1/3; }
+.history-item .worker-badge small { grid-column:2; grid-row:2; font-size:11px; line-height:14px; }
+.history-item .worker-badge + span { grid-column:2; grid-row:1; color:var(--ink); }
